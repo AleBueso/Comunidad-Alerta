@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Iniciar sesión | Comunidad Alerta</title>
+
+    <!-- PWA -->
+    <link
+        rel="manifest"
+        href="/manifest.webmanifest"
+    >
+
+    <meta
+        name="theme-color"
+        content="#1f2937"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Comunidad Alerta"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="/icons/icon-192.png"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="/css/login.css"
+    >
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-logo">
+
+                <div class="logo-icon">
+                    !
+                </div>
+
+                <h1>
+                    Comunidad Alerta
+                </h1>
+
+                <p>
+                    Protección e información para nuestra comunidad
+                </p>
+
+            </div>
+
+
+            <form id="formLogin">
+
+                <div class="campo">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <div class="password-container">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Ingrese su contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="btnMostrarPassword"
+                            class="btn-password"
+                        >
+                            Ver
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="btnLogin"
+                    class="btn-login"
+                >
+                    Iniciar sesión
+                </button>
+
+
+                <p
+                    id="mensajeLogin"
+                    class="mensaje"
+                ></p>
+
+            </form>
+
+
+            <div class="login-footer">
+
+                <p>
+                    ¿Aún no tienes una cuenta?
+                </p>
+
+                <button
+                    type="button"
+                    id="btnRegistro"
+                    class="btn-registro"
+                >
+                    Crear cuenta
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/login.js"></script>
+
+    <!-- PWA -->
+    <script src="/js/pwa.js"></script>
+
+</body>
+
+</html>

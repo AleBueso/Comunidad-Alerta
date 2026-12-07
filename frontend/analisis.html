@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Análisis de Riesgo | Comunidad Alerta
+    </title>
+
+
+    <!-- =====================================================
+         LEAFLET
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <!-- =====================================================
+         ESTILOS DEL MÓDULO
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/analisis.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         ENCABEZADO
+    ====================================================== -->
+
+    <header class="encabezado">
+
+        <div class="encabezado-contenido">
+
+            <div>
+
+                <h1>
+                    Comunidad Alerta
+                </h1>
+
+                <p>
+                    Inteligencia y análisis de incidentes
+                </p>
+
+            </div>
+
+
+            <nav class="navegacion">
+
+                <a
+                    href="dashboard.html"
+                    class="enlace-navegacion"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="analisis.html"
+                    class="enlace-navegacion activo"
+                >
+                    Análisis de Riesgo
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ====================================================== -->
+
+    <main class="contenedor">
+
+
+        <!-- =================================================
+             TÍTULO
+        ================================================== -->
+
+        <section class="titulo-seccion">
+
+            <div>
+
+                <span class="etiqueta">
+                    Ciencia de Datos
+                </span>
+
+                <h2>
+                    Análisis de Riesgo
+                </h2>
+
+                <p>
+                    Identificación de zonas con concentración
+                    de incidentes mediante el algoritmo DBSCAN.
+                </p>
+
+            </div>
+
+
+            <div class="modelo-configuracion">
+
+                <span>
+                    Modelo
+                </span>
+
+                <strong>
+                    DBSCAN
+                </strong>
+
+                <small>
+                    EPS: 2 km | MinPts: 3
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INDICADOR DE CARGA
+        ================================================== -->
+
+        <div
+            id="estadoCarga"
+            class="estado-carga"
+        >
+            Cargando análisis...
+        </div>
+
+
+
+        <!-- =================================================
+             KPIs PRINCIPALES
+        ================================================== -->
+
+        <section class="kpis">
+
+
+            <article class="tarjeta-kpi">
+
+                <div class="kpi-icono">
+                    📋
+                </div>
+
+                <div>
+
+                    <span>
+                        Reportes analizados
+                    </span>
+
+                    <strong id="totalPuntos">
+                        --
+                    </strong>
+
+                </div>
+
+            </article>
+
+
+            <article class="tarjeta-kpi">
+
+                <div class="kpi-icono">
+                    📍
+                </div>
+
+                <div>
+
+                    <span>
+                        Zonas detectadas
+                    </span>
+
+                    <strong id="totalClusters">
+                        --
+                    </strong>
+
+                </div>
+
+            </article>
+
+
+            <article class="tarjeta-kpi">
+
+                <div class="kpi-icono">
+                    🧩
+                </div>
+
+                <div>
+
+                    <span>
+                        Reportes agrupados
+                    </span>
+
+                    <strong id="reportesAgrupados">
+                        --
+                    </strong>
+
+                    <small id="porcentajeAgrupado">
+                        -- %
+                    </small>
+
+                </div>
+
+            </article>
+
+
+            <article class="tarjeta-kpi">
+
+                <div class="kpi-icono">
+                    🔎
+                </div>
+
+                <div>
+
+                    <span>
+                        Reportes aislados
+                    </span>
+
+                    <strong id="totalRuido">
+                        --
+                    </strong>
+
+                    <small id="porcentajeRuido">
+                        -- %
+                    </small>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             MAPA DBSCAN
+        ================================================== -->
+
+        <section class="panel panel-mapa">
+
+            <div class="panel-encabezado">
+
+                <div>
+
+                    <h3>
+                        Mapa de zonas de riesgo
+                    </h3>
+
+                    <p>
+                        Distribución geográfica de los reportes
+                        clasificados mediante DBSCAN.
+                    </p>
+
+                </div>
+
+
+                <div class="leyenda-mapa">
+
+                    <span>
+                        <i class="leyenda-cluster"></i>
+                        Zona detectada
+                    </span>
+
+                    <span>
+                        <i class="leyenda-ruido"></i>
+                        Reporte aislado
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div id="mapaRiesgo"></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RESULTADOS DE LOS CLUSTERS
+        ================================================== -->
+
+        <section class="panel">
+
+            <div class="panel-encabezado">
+
+                <div>
+
+                    <h3>
+                        Zonas detectadas por el modelo
+                    </h3>
+
+                    <p>
+                        Características principales de cada
+                        concentración de incidentes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="contenedorClusters"
+                class="clusters-grid"
+            >
+
+                <!--
+                    Las tarjetas se crearán automáticamente
+                    desde analisis.js
+                -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANÁLISIS EXPLORATORIO
+        ================================================== -->
+
+        <section class="seccion-titulo-secundario">
+
+            <h3>
+                Análisis Exploratorio de Datos
+            </h3>
+
+            <p>
+                Comportamiento de los reportes registrados
+                en Comunidad Alerta.
+            </p>
+
+        </section>
+
+
+
+        <section class="graficas-grid">
+
+
+            <!-- CATEGORÍAS -->
+
+            <article class="panel grafica-panel">
+
+                <h3>
+                    Reportes por categoría
+                </h3>
+
+                <div
+                    id="graficaCategorias"
+                    class="grafica-barras"
+                ></div>
+
+            </article>
+
+
+
+            <!-- GRAVEDAD -->
+
+            <article class="panel grafica-panel">
+
+                <h3>
+                    Reportes por gravedad
+                </h3>
+
+                <div
+                    id="graficaGravedad"
+                    class="grafica-barras"
+                ></div>
+
+            </article>
+
+
+
+            <!-- ESTADOS -->
+
+            <article class="panel grafica-panel">
+
+                <h3>
+                    Reportes por estado
+                </h3>
+
+                <div
+                    id="graficaEstados"
+                    class="grafica-barras"
+                ></div>
+
+            </article>
+
+
+
+            <!-- MESES -->
+
+            <article class="panel grafica-panel">
+
+                <h3>
+                    Reportes por mes
+                </h3>
+
+                <div
+                    id="graficaMeses"
+                    class="grafica-barras"
+                ></div>
+
+            </article>
+
+
+
+            <!-- DÍAS -->
+
+            <article class="panel grafica-panel">
+
+                <h3>
+                    Reportes por día
+                </h3>
+
+                <div
+                    id="graficaDias"
+                    class="grafica-barras"
+                ></div>
+
+            </article>
+
+
+
+            <!-- HORAS -->
+
+            <article class="panel grafica-panel">
+
+                <h3>
+                    Reportes por hora
+                </h3>
+
+                <div
+                    id="graficaHoras"
+                    class="grafica-barras"
+                ></div>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CALIDAD DE DATOS
+        ================================================== -->
+
+        <section class="panel">
+
+            <div class="panel-encabezado">
+
+                <div>
+
+                    <h3>
+                        Calidad y preparación de datos
+                    </h3>
+
+                    <p>
+                        Validaciones realizadas antes de
+                        ejecutar el algoritmo DBSCAN.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="calidad-grid">
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Total de registros
+                    </span>
+
+                    <strong id="calidadTotal">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Coordenadas nulas
+                    </span>
+
+                    <strong id="coordenadasNulas">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Coordenadas inválidas
+                    </span>
+
+                    <strong id="coordenadasInvalidas">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Fechas nulas
+                    </span>
+
+                    <strong id="fechasNulas">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Categorías nulas
+                    </span>
+
+                    <strong id="categoriasNulas">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Gravedad nula
+                    </span>
+
+                    <strong id="gravedadNula">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item">
+
+                    <span>
+                        Duplicados
+                    </span>
+
+                    <strong id="registrosDuplicados">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="calidad-item destacado">
+
+                    <span>
+                        Válidos para DBSCAN
+                    </span>
+
+                    <strong id="registrosValidos">
+                        --
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             HALLAZGOS E INSIGHTS
+        ================================================== -->
+
+        <section class="panel">
+
+            <div class="panel-encabezado">
+
+                <div>
+
+                    <h3>
+                        Hallazgos y recomendaciones
+                    </h3>
+
+                    <p>
+                        Información generada automáticamente
+                        a partir del análisis de los datos.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="contenedorInsights"
+                class="insights"
+            >
+
+                <!--
+                    Los insights serán generados
+                    automáticamente desde JavaScript
+                -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INFORMACIÓN DEL MODELO
+        ================================================== -->
+
+        <section class="panel modelo-panel">
+
+            <h3>
+                Información del modelo
+            </h3>
+
+
+            <div class="modelo-detalles">
+
+
+                <div>
+
+                    <span>
+                        Algoritmo
+                    </span>
+
+                    <strong>
+                        DBSCAN
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Distancia
+                    </span>
+
+                    <strong>
+                        Haversine
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        EPS
+                    </span>
+
+                    <strong>
+                        2 km
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        MinPts
+                    </span>
+
+                    <strong>
+                        3
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            Comunidad Alerta Intelligence ·
+            Análisis geoespacial de incidentes
+        </p>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         LEAFLET JS
+    ====================================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+
+    <!-- =====================================================
+         SCRIPT DEL DASHBOARD
+    ====================================================== -->
+
+    <script src="js/analisis.js"></script>
+
+
+</body>
+
+</html>

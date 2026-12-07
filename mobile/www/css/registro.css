@@ -1,0 +1,294 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f3f4f6;
+
+    color: #1f2937;
+}
+
+
+/* ================================
+   CONTENEDOR
+================================ */
+
+.registro-container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+
+/* ================================
+   TARJETA
+================================ */
+
+.registro-card {
+    width: 100%;
+    max-width: 460px;
+
+    background-color: white;
+
+    border-radius: 14px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ================================
+   ENCABEZADO
+================================ */
+
+.registro-encabezado {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+
+.logo-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background-color: #1f2937;
+
+    color: white;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+
+.registro-encabezado h1 {
+    font-size: 28px;
+
+    margin-bottom: 8px;
+}
+
+
+.registro-encabezado p {
+    color: #6b7280;
+
+    font-size: 15px;
+}
+
+
+/* ================================
+   FORMULARIO
+================================ */
+
+form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+label {
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+input {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    font-size: 16px;
+}
+
+
+input:focus {
+    outline: 2px solid #1f2937;
+
+    border-color: #1f2937;
+}
+
+
+/* ================================
+   CONTRASEÑA
+================================ */
+
+.password-container {
+    display: flex;
+
+    gap: 8px;
+}
+
+
+.password-container input {
+    flex: 1;
+}
+
+
+.btn-password {
+    padding: 0 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    background-color: #f9fafb;
+
+    cursor: pointer;
+}
+
+
+.btn-password:hover {
+    background-color: #e5e7eb;
+}
+
+
+/* ================================
+   BOTÓN REGISTRAR
+================================ */
+
+.btn-registrar {
+    width: 100%;
+
+    margin-top: 5px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background-color: #1f2937;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+.btn-registrar:hover {
+    background-color: #111827;
+}
+
+
+.btn-registrar:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* ================================
+   MENSAJES
+================================ */
+
+.mensaje {
+    min-height: 20px;
+
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+.mensaje-error {
+    color: #b91c1c;
+}
+
+
+.mensaje-exito {
+    color: #15803d;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.registro-footer {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+
+    text-align: center;
+}
+
+
+.registro-footer p {
+    margin-bottom: 10px;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+.registro-footer a {
+    color: #1d4ed8;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+.registro-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 500px) {
+
+    .registro-card {
+        padding: 25px 20px;
+    }
+
+
+    .registro-encabezado h1 {
+        font-size: 24px;
+    }
+
+}

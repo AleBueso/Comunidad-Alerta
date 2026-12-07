@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Crear cuenta | Comunidad Alerta</title>
+
+    <!-- PWA -->
+    <link
+        rel="manifest"
+        href="/manifest.webmanifest"
+    >
+
+    <meta
+        name="theme-color"
+        content="#1f2937"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Comunidad Alerta"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="/icons/icon-192.png"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="/css/registro.css"
+    >
+</head>
+
+<body>
+
+    <main class="registro-container">
+
+        <section class="registro-card">
+
+            <div class="registro-encabezado">
+
+                <div class="logo-icon">
+                    !
+                </div>
+
+                <h1>
+                    Crear cuenta
+                </h1>
+
+                <p>
+                    Regístrate para participar en Comunidad Alerta
+                </p>
+
+            </div>
+
+
+            <form id="formRegistro">
+
+                <div class="campo">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        maxlength="100"
+                        placeholder="Ingrese su nombre"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        maxlength="150"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <div class="password-container">
+
+                        <input
+                            type="password"
+                            id="password"
+                            minlength="8"
+                            placeholder="Mínimo 8 caracteres"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="btnMostrarPassword"
+                            class="btn-password"
+                        >
+                            Ver
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="confirmarPassword">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarPassword"
+                        minlength="8"
+                        placeholder="Repita su contraseña"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="btnRegistrar"
+                    class="btn-registrar"
+                >
+                    Crear cuenta
+                </button>
+
+
+                <p
+                    id="mensajeRegistro"
+                    class="mensaje"
+                ></p>
+
+            </form>
+
+
+            <div class="registro-footer">
+
+                <p>
+                    ¿Ya tienes una cuenta?
+                </p>
+
+                <a href="/">
+                    Iniciar sesión
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/registro.js"></script>
+
+    <!-- PWA -->
+    <script src="/js/pwa.js"></script>
+
+</body>
+
+</html>

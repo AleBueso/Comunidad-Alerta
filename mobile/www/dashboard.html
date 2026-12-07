@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Comunidad Alerta</title>
+
+
+    <!-- =====================================================
+         PWA
+    ====================================================== -->
+
+    <link
+        rel="manifest"
+        href="/manifest.webmanifest"
+    >
+
+    <meta
+        name="theme-color"
+        content="#111827"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Comunidad Alerta"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="/icons/icon-192.png"
+    >
+
+
+    <!-- =====================================================
+         ESTILOS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="/css/styles.css"
+    >
+
+
+    <!-- =====================================================
+         LEAFLET
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SIDEBAR - ESCRITORIO
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                !
+            </div>
+
+
+            <div class="brand-text">
+
+                <h1>
+                    Comunidad
+                </h1>
+
+                <span>
+                    Alerta
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENÚ -->
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="#inicio"
+                class="nav-item activo"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Inicio
+                </span>
+
+            </a>
+
+
+            <a
+                href="#mapaSection"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                <span>
+                    Mapa
+                </span>
+
+            </a>
+
+
+            <a
+                href="#reportarSection"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ＋
+                </span>
+
+                <span>
+                    Reportar
+                </span>
+
+            </a>
+
+
+            <a
+                href="#reportesSection"
+                class="nav-item"
+                id="menuMisReportes"
+            >
+
+                <span class="nav-icon">
+                    ☰
+                </span>
+
+                <span>
+                    Mis reportes
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- USUARIO -->
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-user">
+
+                <div class="avatar-usuario">
+                    U
+                </div>
+
+
+                <div class="sidebar-user-info">
+
+                    <strong id="nombreUsuario">
+                        Cargando...
+                    </strong>
+
+                    <span id="rolUsuario"></span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="btnCerrarSesion"
+                class="btn-cerrar-sesion"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO GENERAL
+    ====================================================== -->
+
+    <div class="app-layout">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-titulo">
+
+                <p class="topbar-label">
+                    Panel comunitario
+                </p>
+
+                <h2>
+                    Comunidad Alerta
+                </h2>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="topbar-user-mobile">
+
+                    <strong id="nombreUsuarioMobile">
+                        Usuario
+                    </strong>
+
+                    <span id="rolUsuarioMobile"></span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENIDO PRINCIPAL
+        ================================================== -->
+
+        <main id="inicio">
+
+
+            <!-- =================================================
+                 HERO
+            ================================================== -->
+
+            <section class="hero-panel">
+
+                <div class="hero-contenido">
+
+                    <p class="hero-etiqueta">
+                        Seguridad comunitaria
+                    </p>
+
+
+                    <h2>
+                        Mantente informado sobre lo que ocurre cerca de ti
+                    </h2>
+
+
+                    <p>
+                        Consulta alertas, reporta situaciones
+                        y ayuda a mantener informada a tu comunidad.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="#reportarSection"
+                    class="btn-reportar-rapido"
+                >
+                    + Crear reporte
+                </a>
+
+            </section>
+
+
+            <!-- =================================================
+                 ESTADÍSTICAS
+            ================================================== -->
+
+            <section class="estadisticas-grid">
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        !
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Reportes totales
+                        </span>
+
+                        <strong id="statTotalReportes">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        ▲
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Alertas críticas
+                        </span>
+
+                        <strong id="statCriticos">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Resueltos
+                        </span>
+
+                        <strong id="statResueltos">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        ●
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Mis reportes
+                        </span>
+
+                        <strong id="statMisReportes">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================================
+                 MAPA
+            ================================================== -->
+
+            <section
+                class="panel mapa-panel"
+                id="mapaSection"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            Ubicación
+                        </span>
+
+                        <h2>
+                            Mapa de alertas
+                        </h2>
+
+                        <p>
+                            Consulta los incidentes reportados por la comunidad.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="btnMiUbicacion"
+                        class="btn-secundario"
+                    >
+                        Usar mi ubicación
+                    </button>
+
+                </div>
+
+
+                <div class="mapa-info">
+
+                    <span class="indicador-mapa"></span>
+
+                    <span id="estadoUbicacion">
+                        Ninguna ubicación seleccionada
+                    </span>
+
+                </div>
+
+
+                <div id="map"></div>
+
+
+                <div class="mapa-leyenda">
+
+                    <span>
+
+                        <i class="leyenda-dot critico"></i>
+
+                        Crítico
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="leyenda-dot alto"></i>
+
+                        Alto
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="leyenda-dot medio"></i>
+
+                        Medio
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="leyenda-dot bajo"></i>
+
+                        Bajo
+
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 NUEVO REPORTE
+            ================================================== -->
+
+            <section
+                class="panel formulario-panel"
+                id="reportarSection"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            Nuevo incidente
+                        </span>
+
+                        <h2>
+                            Reportar una situación
+                        </h2>
+
+                        <p>
+                            Proporciona información clara y verificable.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     FORMULARIO
+                ================================================== -->
+
+                <form id="formReporte">
+
+
+                    <div class="form-grid">
+
+
+                        <!-- =========================================
+                             TÍTULO
+                        ========================================== -->
+
+                        <div class="campo-form campo-completo">
+
+                            <label for="titulo">
+                                Título del reporte
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="titulo"
+                                maxlength="150"
+                                placeholder="Ej. Robo cerca del parque"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- =========================================
+                             CATEGORÍA
+                        ========================================== -->
+
+                        <div class="campo-form">
+
+                            <label for="categoria">
+                                Categoría
+                            </label>
+
+
+                            <select
+                                id="categoria"
+                                required
+                            >
+
+                                <option value="">
+                                    Cargando categorías...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- =========================================
+                             GRAVEDAD
+                        ========================================== -->
+
+                        <div class="campo-form">
+
+                            <label for="gravedad">
+                                Gravedad
+                            </label>
+
+
+                            <select
+                                id="gravedad"
+                                required
+                            >
+
+                                <option value="">
+                                    Seleccione
+                                </option>
+
+                                <option value="Baja">
+                                    Baja
+                                </option>
+
+                                <option value="Media">
+                                    Media
+                                </option>
+
+                                <option value="Alta">
+                                    Alta
+                                </option>
+
+                                <option value="Crítica">
+                                    Crítica
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- =========================================
+                             DESCRIPCIÓN
+                        ========================================== -->
+
+                        <div class="campo-form campo-completo">
+
+                            <label for="descripcion">
+                                Descripción
+                            </label>
+
+
+                            <textarea
+                                id="descripcion"
+                                maxlength="1000"
+                                placeholder="Describe detalladamente lo ocurrido"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- =========================================
+                             EVIDENCIA
+                        ========================================== -->
+
+                        <div class="campo-form campo-completo">
+
+                            <label for="evidencia">
+                                Evidencia fotográfica
+                            </label>
+
+
+                            <div class="upload-box">
+
+
+                                <!--
+                                    SIN capture="environment"
+
+                                    Android podrá ofrecer:
+                                    - Cámara
+                                    - Galería
+                                    - Fotos
+                                    - Archivos
+                                -->
+
+                                <input
+                                    type="file"
+                                    id="evidencia"
+                                    accept="image/*"
+                                >
+
+
+                                <div class="upload-info">
+
+                                    <strong>
+                                        📷 Adjuntar fotografía
+                                    </strong>
+
+                                    <p>
+                                        Puedes tomar una fotografía nueva
+                                        o seleccionar una imagen existente.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =====================================
+                                 VISTA PREVIA
+                            ====================================== -->
+
+                            <div
+                                id="contenedorVistaPrevia"
+                                class="vista-previa oculto"
+                            >
+
+                                <p>
+                                    Vista previa
+                                </p>
+
+
+                                <img
+                                    id="imagenVistaPrevia"
+                                    alt="Vista previa de la evidencia"
+                                >
+
+
+                                <button
+                                    type="button"
+                                    id="btnQuitarEvidencia"
+                                    class="btn-quitar-evidencia"
+                                >
+                                    Quitar fotografía
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         COORDENADAS
+                    ============================================== -->
+
+                    <input
+                        type="hidden"
+                        id="latitud"
+                    >
+
+                    <input
+                        type="hidden"
+                        id="longitud"
+                    >
+
+
+                    <!-- =============================================
+                         UBICACIÓN DEL REPORTE
+                    ============================================== -->
+
+                    <div class="ubicacion-formulario">
+
+                        <div>
+
+                            <strong>
+                                Ubicación del incidente
+                            </strong>
+
+
+                            <p id="coordenadasSeleccionadas">
+                                Selecciona el lugar haciendo clic en el mapa.
+                            </p>
+
+                        </div>
+
+
+                        <a
+                            href="#mapaSection"
+                            class="btn-seleccionar-mapa"
+                        >
+                            Seleccionar en mapa
+                        </a>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         ENVIAR
+                    ============================================== -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="btnEnviar"
+                        >
+                            Enviar reporte
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- MENSAJES -->
+
+                <p id="mensaje"></p>
+
+            </section>
+
+
+            <!-- =================================================
+                 REPORTES
+            ================================================== -->
+
+            <section
+                class="panel reportes-panel"
+                id="reportesSection"
+            >
+
+                <div class="panel-header reportes-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            Actividad reciente
+                        </span>
+
+                        <h2>
+                            Reportes
+                        </h2>
+
+                        <p>
+                            Situaciones reportadas por la comunidad.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="btnActualizar"
+                        class="btn-secundario"
+                    >
+                        Actualizar
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     FILTROS
+                ================================================== -->
+
+                <div class="filtros-reportes">
+
+
+                    <button
+                        type="button"
+                        id="btnTodosReportes"
+                        class="btn-filtro activo"
+                    >
+                        Todos los reportes
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="btnMisReportes"
+                        class="btn-filtro"
+                    >
+                        Mis reportes
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     LISTADO DE REPORTES
+                ================================================== -->
+
+                <div id="listaReportes">
+
+                    <p>
+                        Cargando reportes...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer>
+
+            <div>
+
+                <strong>
+                    Comunidad Alerta
+                </strong>
+
+                <p>
+                    Plataforma comunitaria de prevención
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =====================================================
+         MENÚ INFERIOR ANDROID / MÓVIL
+    ====================================================== -->
+
+    <nav class="mobile-nav">
+
+
+        <!-- INICIO -->
+
+        <a
+            href="#inicio"
+            class="mobile-nav-item activo"
+        >
+
+            <span>
+                ⌂
+            </span>
+
+            <small>
+                Inicio
+            </small>
+
+        </a>
+
+
+        <!-- MAPA -->
+
+        <a
+            href="#mapaSection"
+            class="mobile-nav-item"
+        >
+
+            <span>
+                ◉
+            </span>
+
+            <small>
+                Mapa
+            </small>
+
+        </a>
+
+
+        <!-- REPORTAR -->
+
+        <a
+            href="#reportarSection"
+            class="mobile-nav-item mobile-reportar"
+        >
+
+            <span>
+                +
+            </span>
+
+            <small>
+                Reportar
+            </small>
+
+        </a>
+
+
+        <!-- REPORTES -->
+
+        <a
+            href="#reportesSection"
+            class="mobile-nav-item"
+        >
+
+            <span>
+                ☰
+            </span>
+
+            <small>
+                Reportes
+            </small>
+
+        </a>
+
+
+        <!-- SALIR -->
+
+        <button
+            type="button"
+            id="btnCerrarSesionMobile"
+            class="mobile-nav-item mobile-logout"
+            aria-label="Cerrar sesión"
+        >
+
+            <span>
+                ↪
+            </span>
+
+            <small>
+                Salir
+            </small>
+
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================================
+         LEAFLET JS
+    ====================================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+
+    <!-- =====================================================
+         JAVASCRIPT PRINCIPAL
+    ====================================================== -->
+
+    <script src="/js/app.js"></script>
+
+
+    <!-- =====================================================
+         PWA
+    ====================================================== -->
+
+    <script src="/js/pwa.js"></script>
+
+
+</body>
+
+</html>
